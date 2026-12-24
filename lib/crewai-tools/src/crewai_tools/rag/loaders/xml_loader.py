@@ -92,4 +92,18 @@ def _declared_xml_encoding(data: bytes) -> str:
     match = _XML_DECLARATION_ENCODING.search(declaration)
     if match is None:
         return "utf-8"
-    return match.group("name").decode("ascii")
+    return _known_encoding(match.group("name").decode("ascii"))
+
+
+def _known_encoding(name: str) -> str:
+    try:
+        b"".decode(name)
+    except LookupError:
+        return "utf-8"
+    return name
+
+
+
+
+
+
