@@ -101,9 +101,3 @@ def _known_encoding(name: str) -> str:
     except LookupError:
         return "utf-8"
     return name
-
-
-
-
-
-
