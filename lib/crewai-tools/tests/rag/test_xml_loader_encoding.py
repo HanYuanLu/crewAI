@@ -25,3 +25,16 @@ def test_load_xml_file_without_declaration_stays_utf8(tmp_path: Path) -> None:
     result = XMLLoader().load(SourceContent(path))
 
     assert result.content == "hello"
+
+
+def test_load_xml_file_with_unknown_declared_encoding(tmp_path: Path) -> None:
+    path = tmp_path / "sample.xml"
+    path.write_text(
+        '<?xml version="1.0" encoding="not-a-real-encoding"?>'
+        "<root>hello</root>",
+        encoding="utf-8",
+    )
+
+    result = XMLLoader().load(SourceContent(path))
+
+    assert result.content == "hello"
